@@ -1,0 +1,10 @@
+{
+  "name": "simple-student-portal",
+  "version": "1.0.0",
+  "description": "Simple university student portal for secure design tutorials",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}

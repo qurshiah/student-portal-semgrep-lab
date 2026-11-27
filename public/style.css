@@ -1,0 +1,247 @@
+/* ===== Simple Student Portal – cute pastel theme ===== */
+:root {
+  --pink: #ff8fb8;
+  --pink-dark: #f0679b;
+  --lavender: #b9a6ff;
+  --lavender-soft: #efeaff;
+  --mint: #d6f5e6;
+  --mint-text: #1f7a4d;
+  --peach: #ffe3e3;
+  --peach-text: #b23a48;
+  --sky: #e3f0ff;
+  --sky-text: #3c5a99;
+  --ink: #3d3553;
+  --muted: #8a82a0;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  font-size: 15px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff0f6 0%, #f3efff 50%, #e9f6ff 100%);
+  background-attachment: fixed;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Header ---------- */
+header {
+  background: linear-gradient(90deg, var(--pink), var(--lavender));
+  color: #fff;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 12px rgba(185, 166, 255, 0.4);
+}
+header h1 { font-size: 22px; font-weight: 800; }
+header .user { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+
+/* ---------- Navigation ---------- */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+}
+nav a {
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 9px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s, background 0.15s;
+}
+nav a:hover { transform: translateY(-2px); background: var(--lavender-soft); }
+nav a.active { background: var(--pink); color: #fff; }
+
+/* ---------- Layout ---------- */
+main { max-width: 900px; margin: 10px auto 0; padding: 0 16px 240px; } /* bottom space so the email box never covers content */
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 4px 16px rgba(185, 166, 255, 0.18);
+  margin-bottom: 22px;
+}
+.card h2 { font-size: 19px; margin-bottom: 14px; font-weight: 800; }
+
+.welcome {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 8px 0 18px;
+}
+
+/* ---------- Forms ---------- */
+label { display: block; font-weight: 700; margin: 14px 0 6px; font-size: 14px; }
+input, select, textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #ebe6f7;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fcfbff;
+  color: var(--ink);
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--lavender); }
+textarea { resize: vertical; min-height: 90px; }
+
+button {
+  background: var(--pink);
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  margin-top: 16px;
+  box-shadow: 0 3px 8px rgba(255, 143, 184, 0.4);
+  transition: transform 0.15s, background 0.15s;
+}
+button:hover { background: var(--pink-dark); transform: translateY(-1px); }
+button.full { width: 100%; }
+button.light {
+  background: rgba(255, 255, 255, 0.25);
+  border: 2px solid #fff;
+  margin-top: 0;
+  box-shadow: none;
+}
+button.light:hover { background: rgba(255, 255, 255, 0.4); }
+button:disabled { background: #cfc8de; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.msg { margin-top: 14px; padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; }
+.msg.ok   { background: var(--mint);  color: var(--mint-text); }
+.msg.err  { background: var(--peach); color: var(--peach-text); }
+.msg.info { background: var(--sky);   color: var(--sky-text); }
+
+/* ---------- Login ---------- */
+.login-box { max-width: 410px; margin: 50px auto; text-align: left; }
+.login-box h2 { text-align: center; margin-bottom: 4px; }
+.mascot { font-size: 54px; text-align: center; animation: bob 2.4s ease-in-out infinite; }
+.sub { text-align: center; color: var(--muted); margin-bottom: 6px; }
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 18px;
+  text-align: center;
+  line-height: 1.8;
+  background: var(--lavender-soft);
+  border-radius: 12px;
+  padding: 10px;
+}
+.captcha-row { display: flex; gap: 10px; align-items: center; }
+.captcha-q {
+  background: var(--lavender-soft);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ---------- Dashboard stat boxes (identical, contents centred) ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.stat {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(185, 166, 255, 0.18);
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.stat .icon { font-size: 26px; line-height: 1; }
+.stat .num  { font-size: 28px; font-weight: 800; color: var(--pink-dark); margin-top: 6px; line-height: 1; }
+.stat .lbl  { font-size: 13px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th, td { padding: 11px 12px; text-align: left; font-size: 14px; border-bottom: 1px solid #f1edf9; }
+th { background: var(--lavender-soft); font-weight: 800; }
+th:first-child { border-radius: 12px 0 0 12px; }
+th:last-child  { border-radius: 0 12px 12px 0; }
+tr:last-child td { border-bottom: none; }
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--mint);
+  color: var(--mint-text);
+}
+
+/* ---------- Messages ---------- */
+.message-item {
+  background: #fcfbff;
+  border: 2px solid #f1edf9;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.message-item .meta { font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+.empty { color: var(--muted); font-style: italic; }
+
+/* ---------- Simulated email inbox ---------- */
+#emailBox {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 300px;
+  background: #fff;
+  border: 2px solid #ffd1e3;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(255, 143, 184, 0.3);
+  font-size: 13px;
+  overflow: hidden;
+}
+#emailBox .head {
+  background: #ffe4ef;
+  padding: 9px 14px;
+  font-weight: 800;
+}
+#emailBox .head span { font-weight: 600; color: var(--muted); font-size: 12px; }
+#emailList { max-height: 180px; overflow-y: auto; padding: 8px 14px; }
+#emailList div { padding: 7px 0; border-bottom: 1px dashed #ffd1e3; }
+#emailList div:last-child { border-bottom: none; }
+
+/* ---------- Upload scan progress ---------- */
+.progress { background: #f1edf9; border-radius: 999px; height: 12px; margin-top: 14px; overflow: hidden; }
+.progress div {
+  background: linear-gradient(90deg, var(--pink), var(--lavender));
+  height: 100%;
+  width: 0;
+  transition: width 0.2s;
+}
+
+@media (max-width: 640px) {
+  .stats { grid-template-columns: 1fr; }
+  header { flex-direction: column; gap: 8px; }
+  #emailBox { width: auto; left: 18px; }
+}

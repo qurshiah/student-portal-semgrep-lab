@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER (shown after login) ================= -->
+<header id="topBar" class="hidden">
+  <h1>🎓 Student Portal</h1>
+  <div class="user">
+    <span id="whoAmI"></span>
+    <button class="light" id="logoutBtn" type="button">Logout 👋</button>
+  </div>
+</header>
+<nav id="navBar" class="hidden"></nav>
+
+<main>
+
+  <!-- ================= 1. LOGIN ================= -->
+  <section id="page-login">
+    <div class="card login-box">
+      <div class="mascot">🦉</div>
+      <h2>Welcome back!</h2>
+      <p class="sub">Log in to your student portal</p>
+
+      <!-- Step 1: credentials -->
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" autocomplete="off" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" required>
+
+        <label for="captcha">Quick check 🧩</label>
+        <div class="captcha-row">
+          <span class="captcha-q" id="captchaQ"></span>
+          <input id="captcha" placeholder="Answer" required>
+        </div>
+
+        <button type="submit" class="full">Login ✨</button>
+      </form>
+
+      <!-- Step 2: OTP -->
+      <form id="otpForm" class="hidden">
+        <p class="msg info">📬 A 6-digit OTP was sent to your email. Check the little inbox at the bottom right!</p>
+        <label for="otp">Enter OTP</label>
+        <input id="otp" maxlength="6" required>
+        <button type="submit" class="full">Verify OTP 🔐</button>
+      </form>
+
+      <div id="loginMsg"></div>
+
+      <p class="hint">
+        Demo accounts<br>
+        🧑‍🎓 <b>student1</b> / <b>pass123</b><br>
+        👩‍🏫 <b>lecturer1</b> / <b>pass123</b>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section id="page-dashboard" class="hidden">
+    <div class="welcome" id="welcomeText"></div>
+    <div class="stats" id="statBoxes"></div>
+
+    <div class="card" id="gradesCard">
+      <h2>📊 My Grades &amp; Attendance</h2>
+      <table>
+        <thead><tr><th>Module</th><th>Grade</th><th>Attendance</th></tr></thead>
+        <tbody id="gradesTable"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>📝 Activity Log</h2>
+      <table>
+        <thead><tr><th>Time</th><th>User</th><th>Action</th></tr></thead>
+        <tbody id="logTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 2. ASSIGNMENT UPLOAD (Student) ================= -->
+  <section id="page-upload" class="hidden">
+    <div class="card">
+      <h2>📤 Submit Assignment</h2>
+      <form id="uploadForm">
+        <label for="module">Module</label>
+        <select id="module">
+          <option>Secure Software Design</option>
+          <option>Network Security</option>
+          <option>Web Development</option>
+        </select>
+
+        <label for="file">Assignment file (PDF, DOCX or ZIP, max 5 MB)</label>
+        <input id="file" type="file" accept=".pdf,.docx,.zip" required>
+
+        <button type="submit" id="uploadBtn">Upload 🚀</button>
+      </form>
+      <div class="progress hidden" id="scanBar"><div></div></div>
+      <div id="uploadMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>🗂️ My Submissions</h2>
+      <table>
+        <thead><tr><th>Module</th><th>File</th><th>Submitted</th><th>Scan</th></tr></thead>
+        <tbody id="mySubs"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 3. VIEW ASSIGNMENT (Lecturer) ================= -->
+  <section id="page-view" class="hidden">
+    <div class="card">
+      <h2>📚 Submitted Assignments</h2>
+      <table>
+        <thead><tr><th>Student</th><th>Module</th><th>File</th><th>Submitted</th><th>Scan</th></tr></thead>
+        <tbody id="allSubs"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 4. MESSAGING ================= -->
+  <section id="page-messages" class="hidden">
+    <div class="card">
+      <h2>💌 Send Message</h2>
+      <form id="msgForm">
+        <label for="msgTo">To</label>
+        <select id="msgTo"></select>
+
+        <label for="msgText">Message</label>
+        <textarea id="msgText" maxlength="500" required></textarea>
+
+        <button type="submit">Send 💬</button>
+      </form>
+      <div id="msgMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>📥 Inbox</h2>
+      <div id="inbox"></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. PROFILE UPDATE ================= -->
+  <section id="page-profile" class="hidden">
+    <div class="card">
+      <h2>🙂 Update Profile</h2>
+      <form id="profileForm">
+        <label for="pName">Full Name</label>
+        <input id="pName" required>
+
+        <label for="pEmail">Email</label>
+        <input id="pEmail" type="email" required>
+
+        <label for="pPhone">Phone (digits only, 10–11)</label>
+        <input id="pPhone" required>
+
+        <label for="pAddress">Address</label>
+        <textarea id="pAddress"></textarea>
+
+        <button type="submit">Save Changes 💾</button>
+      </form>
+
+      <!-- Confirmation step -->
+      <form id="confirmForm" class="hidden">
+        <p class="msg info">📬 A confirmation code was emailed to you. Enter it to approve the change.</p>
+        <label for="confirmCode">Confirmation Code</label>
+        <input id="confirmCode" maxlength="6" required>
+        <button type="submit">Approve Change ✅</button>
+      </form>
+
+      <div id="profileMsg"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= SIMULATED EMAIL (external entity) ================= -->
+<div id="emailBox">
+  <div class="head">💌 Email Inbox <span>(simulated)</span></div>
+  <div id="emailList"><p class="empty">No emails yet.</p></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
